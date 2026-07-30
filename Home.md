@@ -18,6 +18,7 @@ built, see the [developer docs](https://github.com/cawoodm/easydbaccess/blob/mai
 - [Views](Views) — read-only, styled layouts of your data
 - [Sharing & Sync](Sharing-And-Sync) — export, your own server, GitHub
   Gist
+- [Settings](Settings) — fields, workspace vs. device scope, secrets
 - [Settings & Plugins](Settings-And-Plugins) — configuration, secrets,
   extending the app
 
