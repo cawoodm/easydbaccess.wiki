@@ -8,4 +8,5 @@
 - [Sharing And Sync](Sharing-And-Sync)
 - [Sorting Filtering Search](Sorting-Filtering-Search)
 - [Tables And Windows](Tables-And-Windows)
+- [Tips](Tips)
 - [Views](Views)
