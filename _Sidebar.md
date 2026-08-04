@@ -1,5 +1,6 @@
 **[Home](Home)**
 
+- [Database Files](Database-Files)
 - [Editing Cells](Editing-Cells)
 - [Getting Started](Getting-Started)
 - [Importing Data](Importing-Data)
