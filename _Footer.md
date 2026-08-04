@@ -1,1 +1,1 @@
-@copy; 2026 Marc Cawood
+&copy; 2026 Marc Cawood
