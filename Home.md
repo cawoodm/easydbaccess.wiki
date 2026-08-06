@@ -20,6 +20,8 @@ built, see the [developer docs](https://github.com/cawoodm/easydbaccess/blob/mai
   (desktop app only)
 - [Sharing & Sync](Sharing-And-Sync) — export, your own server, GitHub
   Gist
+- [Commandlets](Commandlets) — `goto/bible?Book=Matthew` as a link, a
+  `#hash`, or a palette entry
 - [Settings](Settings) — fields, workspace vs. device scope, secrets
 - [Settings & Plugins](Settings-And-Plugins) — configuration, secrets,
   extending the app

@@ -1,5 +1,6 @@
 **[Home](Home)**
 
+- [Commandlets](Commandlets)
 - [Database Files](Database-Files)
 - [Editing Cells](Editing-Cells)
 - [Getting Started](Getting-Started)
