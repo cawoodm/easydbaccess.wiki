@@ -18,6 +18,24 @@ view for that table.
 
 ![Views](./screenshots/views.png)
 
+## Placeholders
+
+A `$TOKEN` in the template shows the mapped column **the way the table shows
+it** — a column with the Link renderer comes out as a link, one with Tags as
+pills. The mapping list has a 🎨 / 🔤 button per placeholder to switch between
+that and the plain stored value; `$raw.TOKEN` says the same thing in the
+template itself. A placeholder inside a tag, as in `<img src="$IMAGE">`, always
+gives you the plain value — an element inside an attribute would only break the
+tag.
+
+Dates and times are shown the way you write them, not the way they are stored:
+a value with a timezone is converted to your clock, one without is left on its
+own. `$raw.TOKEN` gets the stored text back if you need it.
+
+Two other prefixes: `$input.TOKEN` gives an editable control bound to the cell,
+and `$filter.TOKEN` a chip that filters the view by that value when clicked.
+Both always read the stored value, never the renderer.
+
 ## Handy defaults
 
 When you create a view, easyDBAccess tries to auto-map your columns to the

@@ -56,7 +56,21 @@ The first block holds what every format has in common:
 - **Edit columns before import** — review and rename the columns first. A
   source with several tables asks once per table, and names each one.
 - **Limit rows** — so a huge file does not have to load in full.
-- A few curated **sample sources**, to try the app out.
+- A **Sample source** list, which starts with a few datasets to try the app out.
+
+### Your own sample sources
+
+The sample list is yours to edit.
+
+- The **+** next to the URL box keeps that URL, under a name you are asked for,
+  so a source you import from every week is one pick away. It remembers the
+  format too, unless you left that on Auto-detect.
+- The **🗑** next to the list deletes the sample you picked, after asking.
+- Deleting one of ours only hides it, so **Restore samples** brings back
+  everything you deleted. Your own are not touched by that.
+
+The list is stored with the workspace, so it travels with a Gist push or an
+exported dump.
 
 The second block holds only the options of the format you picked. A CSV, for
 example, offers a **Separator**: auto-detect, comma, semicolon, tab, pipe, or a
@@ -91,6 +105,17 @@ instance), you choose:
 
 Referencing a Datasette **database** or **instance** asks which tables you want,
 the same way a copy does.
+
+## Importing many tables at once
+
+All the windows open together, empty, and then fill one at a time. Each window
+shows a moving bar from the moment it appears, so a table that is only waiting
+its turn does not look like a table with no data in it. The bar becomes a
+percentage as soon as that table knows how many rows it is getting.
+
+A bar under the header follows the whole batch, with a count of the tables that
+are done. It is weighted by rows, not by tables, so one big table and ten small
+ones move it at an honest speed.
 
 ## What a Datasette import brings across
 
