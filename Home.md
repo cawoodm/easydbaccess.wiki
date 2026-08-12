@@ -16,6 +16,8 @@ built, see the [developer docs](https://github.com/cawoodm/easydbaccess/blob/mai
 - [Editing Cells & Renderers](Editing-Cells) — links, images, colors,
   HTML, custom renderers
 - [Views](Views) — read-only, styled layouts of your data
+- [Visualizations](Visualizations) — charts, maps and word clouds, in a
+  window or docked to the grid
 - [Database Files](Database-Files) — open, save and import `.db` files
   (desktop app only)
 - [Sharing & Sync](Sharing-And-Sync) — export, your own server, GitHub

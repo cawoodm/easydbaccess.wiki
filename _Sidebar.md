@@ -12,3 +12,4 @@
 - [Tables And Windows](Tables-And-Windows)
 - [Tips](Tips)
 - [Views](Views)
+- [Visualizations](Visualizations)
