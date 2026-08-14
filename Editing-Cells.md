@@ -52,11 +52,37 @@ deleted. Your samples belong to the workspace, so they travel with it.
 
 The rule runs on **manual edits only**. Importing, refreshing and syncing are
 not edits, so a rule can't stop a table from loading — it tells you about the
-next value someone types.
+next value someone types. To check the rows you already have, use Validate,
+below.
 
 Validation is separate from the _other_ pencil (the one left of Max), which
 computes what a column **displays** — see
 [Computing what a column shows](#computing-what-a-column-shows) below.
+
+## Checking every row: the ✓ button
+
+Rules only meet a value as it is typed, so an imported table has never been
+checked. The **✓** button in a table's footer checks all of it, against every
+rule its columns carry: Required, Maximum, Unique and your own validation
+scripts.
+
+What you get back is a summary — one line per column, in the order the columns
+appear — and a table of the problems themselves, named `<your table> issues`.
+It holds one row per problem: which row, which column, the value, and what is
+wrong with it. Because it is an ordinary table you can filter it, sort it and
+export it, and its window stays open beside the table you are fixing.
+
+Fix the rows in the real table, then press ✓ again — the issues table is
+rewritten, so what is left in it is what is still wrong.
+
+Three things worth knowing:
+
+- A table whose columns carry no rules is not read at all. There is nothing to
+  check, and the button says so instead of pretending to work.
+- A long scan shows a bar under the header and can be stopped with **Esc**. It
+  then reports what it found so far.
+- A column stops listing after 500 problems and counts the rest, so one broken
+  rule cannot bury the others.
 
 ## Renderers — changing how a value is displayed
 
@@ -111,6 +137,28 @@ The **+** works here too, and this list is shared with views: a script
 you save on a column is offered when you script a view's `$TOKEN`, and one you
 save there is offered on your columns. Validation rules stay in their own list.
 
+#### Turning a computed column into data
+
+A script normally computes on the way to the screen and leaves the stored cell
+alone. **Run…** in the script editor does the opposite: it writes what the
+script returns into the cells, so the values become ordinary data you can
+export, sync, filter and edit.
+
+It asks twice before writing, because neither answer has a safe default:
+
+- **Which rows** — only when the grid is showing fewer than the table holds.
+  You can write the whole table or just what the filter left.
+- **Keep or clear the script** — keeping it leaves the column computed and
+  read-only, so the written values only show up in an export. Clearing it hands
+  the column over to the data.
+
+The write happens straight away and cannot be undone. Clearing the script is a
+column edit like any other, so it lands when you save the columns editor. Rows
+the script throws on are skipped and counted — the message says how many.
+
+**Run…** is not offered while you are still creating a table: there are no
+rows to write to yet.
+
 ### Built-in renderers
 
 | Renderer           | What it shows                                                                                                                                |
@@ -122,8 +170,41 @@ save there is offered on your columns. Validation rules stay in their own list.
 | **HTML (render)**  | Renders the HTML directly in the cell, and lets you edit it inline.                                                                          |
 | **Script**         | Runs a small script you write to build the cell's HTML from the whole row — for fully custom layouts.                                        |
 
+## Joining two tables by dragging a column
+
+Drag a column's grip out of one table's header and drop it on **another**
+table's window. The projection editor opens with **the table you dragged from**
+as the base, the table you dropped on joined onto it, and the column you dragged
+as the join key.
+
+So the table you were working in stays the subject, and the drop says what to
+bring alongside it: drag `deptId` off People onto Dept and you get your People
+with the matching Dept rows attached.
+
+If either table has a filter on, you are asked first whether the projection
+should carry those filters or read all the data.
+
+Dropped back on its own grid, the same drag reorders the column as it always
+has. Dropped anywhere else, nothing happens.
+
 ## Column types still matter
 
 Even with a custom renderer, a column's underlying **type** (number, date,
 text, boolean) still decides how it sorts and what counts as a valid edit.
 The renderer only changes what you see.
+
+### String or text?
+
+**String** is a short value — a name, a code, a status. Its funnel offers the
+values the column holds, so you filter by picking one.
+
+**Text** is prose — a description, a body, an abstract. Its funnel offers no
+list at all, because every cell is different and too long to browse: the list
+would be one entry per row. You filter a text column by typing into it instead,
+which matches on any part of the value.
+
+An import picks **text** for you when a column's values are consistently long
+(about 120 characters or more), and gives it the preview renderer. One long
+value among short ones is not enough — a single pasted paragraph in a column of
+statuses leaves the column a string. You can change either way in the columns
+editor; nothing about the stored data changes, only the filter.

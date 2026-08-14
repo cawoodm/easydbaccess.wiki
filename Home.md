@@ -18,8 +18,8 @@ built, see the [developer docs](https://github.com/cawoodm/easydbaccess/blob/mai
 - [Views](Views) — read-only, styled layouts of your data
 - [Visualizations](Visualizations) — charts, maps and word clouds, in a
   window or docked to the grid
-- [Database Files](Database-Files) — open, save and import `.db` files
-  (desktop app only)
+- [Database Files](Database-Files) — keep a workspace in a real SQLite file:
+  `.db` on the desktop, `.edb` in a browser
 - [Sharing & Sync](Sharing-And-Sync) — export, your own server, GitHub
   Gist
 - [Commandlets](Commandlets) — `goto/bible?Book=Matthew` as a link, a
