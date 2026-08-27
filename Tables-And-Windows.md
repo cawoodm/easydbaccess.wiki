@@ -17,6 +17,30 @@ these windows freely.
   the tab and reopen it, and your windows come back exactly as you left
   them, including which one was on top.
 
+## Arranging every window at once
+
+Press **Ctrl+K** and type `arrange` or `tile`. Four commands lay out every window
+that is not minimized, inside the part of the canvas you are looking at:
+
+| Command                | What you get                                            |
+| ---------------------- | ------------------------------------------------------- |
+| **Tile windows**       | A grid, as square as the number of windows allows.       |
+| **Arrange in columns** | One column each, side by side, every one full height.    |
+| **Arrange in rows**    | One row each, stacked, every one full width.             |
+| **Cascade windows**    | Staggered down and right, each title bar still visible.  |
+
+Columns are for reading the same rows across several tables: a grid puts the
+third table on a second row, where its rows line up with nothing. Rows are the
+same idea the other way round — good for wide tables.
+
+A **minimized** window is left alone. You parked it deliberately, so it stays
+parked and takes no space in the layout. The result is remembered, so a reload
+brings your arrangement back.
+
+With a lot of windows the slices get thin, and past about a dozen they start to
+overlap rather than shrink to nothing. Minimize what you are not reading, or use
+**Tile windows** instead.
+
 ## Panning and zooming your workspace
 
 If you have many windows, or one has drifted off-screen, the whole canvas
@@ -26,6 +50,33 @@ can be panned and zoomed:
   fingers pinch to zoom; double-tap resets to normal.
 - **On a desktop:** hold the right mouse button and drag anywhere on the
   empty background to pan.
+
+## Showing and hiding the filter row
+
+The boxes under a table's column headers are the **filter row**. The **funnel**
+in that window's title bar hides them and brings them back, one window at a
+time — a lookup table of twelve rows never needs them, while the big table
+beside it always does.
+
+Hiding the row does **not** clear your filters. The rows stay narrowed and the
+small funnel on each filtered column's header stays lit, so you can always see
+why some rows are missing and click the funnel to change it.
+
+The choice is saved with the table, so it is there on the next visit.
+
+## Giving a window its own colour
+
+Every window is coloured by what it holds: tables are blue, a view is teal, a
+visualization violet. Once a workspace has a dozen tables that stops helping, so
+the **palette** button in a window's title bar lets you pick a colour for that one
+window. Pick **Kind** to put it back to the colour its type gives it.
+
+The colour is saved with the workspace, so it is there on the next visit and on
+any other machine the workspace reaches. Each window has its own — two views of
+the same table can be different colours.
+
+Both title-bar buttons can be switched off in **Settings → Buttons**, alongside
+the header and footer ones, if you would rather have the plain title bar back.
 
 ## Closing vs. deleting a table
 
@@ -67,13 +118,26 @@ close.
 
 ## The preview in the column editor
 
-The column editor shows the first 100 rows below the columns. Each cell is
-checked against the settings you have typed, and a cell that breaks one is
-marked red.
+The column editor shows the first 100 rows below the columns, drawn the way the
+settings you have typed say they should be drawn — a column set to **Link** shows
+a link, one set to **Markdown** shows its text, and a column with a **script**
+shows what the script computes. So you can see what a setting does before you
+save it.
+
+Each cell is also checked, and one that fails is marked red with the reason in its
+tooltip: a value the type cannot hold, an empty cell in a **Not null** column, a
+value over the **Max**, a duplicate in a **Unique** column, or a value your
+**validation script** rejects. A script that fails says so in the cell it belongs
+to, and leaves the rest of the row readable.
+
+Drag the bar above the preview to give it more or less room; the size is
+remembered. Nothing in the preview can be clicked or typed into — it is a look at
+your data, not a second grid.
 
 Only 100 rows are read, so the editor opens as quickly for a table of a million
 rows as for a small one. The preview fills a moment after the editor appears. If
-the rows cannot be read, the preview tells you — your column changes still save.
+the rows cannot be read, the preview says so and why — your column changes still
+save.
 
 ## Getting a deleted column back
 

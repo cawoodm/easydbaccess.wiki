@@ -1,5 +1,26 @@
 # Editing Cells & Renderers
 
+## Adding a record
+
+The **+** in a table's footer opens a small form: one box per field, with any
+defaults the columns carry already filled in. Press **Save** and the record is
+added.
+
+The form shows the fields the table **shows**. Tick **Show all fields** for the
+hidden ones — they are saved either way, with their defaults, so a hidden column
+never ends up empty just because you did not see it. A computed column is never
+asked for, because its value comes from its script.
+
+Rules are checked as you type and the reason appears under the field. **They do
+not stop you saving.** The button reads **Save anyway** on the first press, so you
+know the record goes in with the problem, and the message afterwards says how many
+went with it. A half-known record is usually worth keeping — the grid marks what
+is wrong, and the ✓ button lists it later.
+
+One rule cannot be checked here: **Unique**. It needs the other rows, and a record
+that does not exist yet has nothing to be a duplicate of. Editing the cell
+afterwards, or pressing ✓, catches it.
+
 ## Editing a cell
 
 Click any cell to edit it. Checkboxes for booleans, date pickers for dates,
@@ -22,8 +43,8 @@ explaining why, rather than silently discarded:
 
 When the tick-boxes can't say it, a column can carry a small piece of
 JavaScript that decides for itself. Open the column editor (the **Columns**
-button in the window footer) and click the **pencil to the right of the Max
-box**:
+button in the window footer) and click the **rule button to the right of the Max
+box** (the one with the ✓/✗ list on it, not the pencil):
 
 ```js
 function validate(value, row) {
@@ -55,9 +76,29 @@ not edits, so a rule can't stop a table from loading — it tells you about the
 next value someone types. To check the rows you already have, use Validate,
 below.
 
-Validation is separate from the _other_ pencil (the one left of Max), which
-computes what a column **displays** — see
-[Computing what a column shows](#computing-what-a-column-shows) below.
+Validation is separate from the **pencil left of Max**, which computes what a
+column **displays** — see
+[Computing what a column shows](#computing-what-a-column-shows) below. The two
+used to be the same pencil side by side; they carry different icons now.
+
+### Switching a rule off without losing it
+
+A rule you are debugging, or one that has to stand aside while a batch of
+awkward data is loaded, does not have to be deleted. Untick **Enforce** at the
+top of the editor and save: the rule stays on the column, and stops running.
+
+The button in the column editor tells you which of the three states a column is
+in at a glance:
+
+| Colour   | Meaning                                    |
+| -------- | ------------------------------------------ |
+| **Gray** | no rule on this column                     |
+| **Blue** | a rule, and it runs                        |
+| **Red**  | a rule that is there but switched **off**  |
+
+Tick the box again to switch it back on. Clearing the body instead deletes the
+rule outright — and clears the switch with it, so a rule you write later starts
+switched on.
 
 ## Checking every row: the ✓ button
 
@@ -133,6 +174,32 @@ value, so `link` can point at a computed URL and `html` can show text you
 built. A computed cell is read-only, because there is nowhere to write an edit
 back to.
 
+### Returning nothing hands the cell back
+
+`return null` — or simply not returning — means *"nothing to say about this
+row"*. The cell then shows what is **stored** in it, and behaves like any other
+cell: you can type into it.
+
+That is what lets a script read its own column. A script that decorates only the
+rows it recognises leaves the rest editable, and picks up what you typed the
+next time the cell is drawn:
+
+```js
+function render(row) {
+  if (!row.code) return null; // nothing typed yet — let me type it
+  return 'ref:' + row.code;
+}
+```
+
+`return ''` is **not** the same thing. That is an answer — "show nothing here" —
+and the cell stays computed and read-only. A script that throws is not the same
+either: you get the error chip, so a broken script never hides your data by
+looking like it declined.
+
+Because the stored value is real data, a scripted column also appears on the
+**+** form when you add a record — otherwise there would be no way to give a new
+row the value its script reads.
+
 This editor has its own **Start from a sample** dropdown, with ten scripts
 covering what people actually ask a column for:
 
@@ -154,6 +221,11 @@ for you, it's the column's own Renderer box.
 The **+** works here too, and this list is shared with views: a script
 you save on a column is offered when you script a view's `$TOKEN`, and one you
 save there is offered on your columns. Validation rules stay in their own list.
+
+A display script has the same switch as a validation rule — untick **Run** at
+the top of the editor and the column shows its stored value again, with the
+script kept. Its button follows the same gray / blue / red as the rule button
+beside it.
 
 #### Turning a computed column into data
 
@@ -181,12 +253,35 @@ rows to write to yet.
 
 | Renderer           | What it shows                                                                                                                                |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Link**           | Detects URLs, email addresses, and phone numbers and turns them into clickable links. A pencil icon lets you switch to editing the raw text. |
+| **Link**           | Detects URLs, email addresses, and phone numbers and turns them into clickable links. A pencil icon lets you switch to editing the raw text. See below for which URLs count. |
 | **Color**          | A color swatch and picker for hex color values.                                                                                              |
 | **Image**          | A thumbnail with an upload button; images are stored directly in the cell.                                                                   |
 | **HTML (preview)** | Shows the plain text of an HTML value, trimmed to a short length, with a popup icon to view the full rendered HTML.                          |
 | **HTML (render)**  | Renders the HTML directly in the cell, and lets you edit it inline.                                                                          |
 | **Script**         | Runs a small script you write to build the cell's HTML from the whole row — for fully custom layouts.                                        |
+
+#### What the Link renderer treats as a link
+
+**Any scheme**, not just the web: `https://…`, `file:///C:/reports/june.pdf`,
+`ftp://…`, and app links such as `obsidian://` or `vscode://`. A bare email
+address becomes a `mailto:` link and a phone-shaped value a `tel:` one.
+
+The whole cell has to be the link — a sentence with a URL in the middle of it
+stays text. The exception is a `file:` path, which may contain spaces, because
+local paths do.
+
+Two things are deliberately **not** linked:
+
+- `javascript:`, `vbscript:` and `data:` values. Following one runs it, and a cell
+  can arrive from an import, a sync or a workspace someone sent you. They show as
+  plain text.
+- Text that merely contains a colon, like `TODO:fix this`. A scheme with no `//`
+  only counts if it is one of the known ones (`mailto:`, `tel:`, `geo:`,
+  `magnet:` and a few more).
+
+**A `file:///` link opens in the desktop app, not in a browser tab.** A browser
+refuses to open a local file from a web page, and does it silently — hover the
+link and the tooltip says so. The text is still there to copy.
 
 ## Joining two tables by dragging a column
 

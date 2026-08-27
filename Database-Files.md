@@ -183,6 +183,14 @@ So there is nothing to switch off. To leave a file, pick another workspace from
 the list. To go back to it, pick it again — the app remembers which file each
 workspace belongs to.
 
+Until v0.0.427 that promise was only half kept: Save wrote every workspace in this
+browser into the file, so `sales.edb` held `sales` **and** everything else you had.
+Two workspaces then shared one file, the list showed both under that name, and a
+file you sent someone carried workspaces its name denied. Now a Save writes one
+workspace, and any workspace that had no file of its own is given one in the same
+folder — the message names them. It happens once; after that each workspace has its
+file and Save writes only yours.
+
 **Hover an entry to see which file it is in.** The list shows names only — a list
 of "workspace ┈ workspace.edb" reads every name twice — so the file name is a
 tooltip, on every entry including the one you are in. A workspace that has never
@@ -214,13 +222,25 @@ So a save in one place is not seen in the other until it reads the file again,
 which happens in two moments:
 
 - **Sync workspace folder** — re-reads the folder, and if the file behind the
-  workspace you are looking at has been written since you opened it, loads it and
-  shows what the other one saved.
+  workspace you are looking at has been written since you opened it, offers you
+  what the other one saved.
 - **Switching into the workspace** — from the workspace list, or a `?space=` link.
   The file wins over your copy when it is the newer of the two.
 
-Both stop short of throwing work away. If your copy has changes that were never
-saved AND the file has been written since, the sync asks which copy you want to
+**A sync never loads a file behind your back, and never skips one without saying
+so.** When the file has moved on and you have nothing unsaved, it asks first —
+loading costs you nothing, but it does replace what is on screen:
+
+| Choice                | What happens                                           |
+| --------------------- | ------------------------------------------------------ |
+| **Load disk version** | What the other machine saved appears here.             |
+| **Keep this copy**    | Nothing changes. The file stays where it is.            |
+
+When there is nothing to load, the message after the sync says which: the file is
+up to date, or you have unsaved changes here — a Save is what that wants.
+
+If your copy has changes that were never saved AND the file has been written
+since, either answer costs you something, so the sync asks which copy you want to
 keep:
 
 | Choice                     | What happens                                                                                         |
@@ -245,6 +265,33 @@ sign the other machine added something.
 
 Turn autosave on, or press **Save** before you leave, and the question does not
 come up.
+
+The same two answers appear when this browser cannot compare the two copies at
+all — it has no record of when they last agreed, which is the case after you
+overwrite a file, or in a private window. Neither copy can be called the newer
+one, so the sync asks instead of guessing. Answering makes a record, so it only
+asks once.
+
+### A file whose name is not its workspace
+
+Each file is named after the workspace inside it, and the app opens a workspace by
+its file name. So a file where the two disagree cannot be opened at all — copy
+`sales.edb` to `sales copy.edb` in a file manager and the second file holds `sales`
+under a name that says `sales-copy`.
+
+The next **Sync workspace folder** says so and offers two answers:
+
+| Choice                          | What happens                                                                                    |
+| ------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **Rename it to "sales-copy"**   | The workspace inside the file is renamed to match. The data stays, and you have two workspaces. |
+| **Leave it out**                | The file is left off the workspace list. Nothing is written to it and nothing is deleted.       |
+
+Left out is not deleted: the file stays on disk exactly as it is, and the next sync
+asks again. It is the answer for a file you want to look at yourself first — delete
+it, or rename the file so its name and its workspace agree.
+
+The question names the file and says when it was last written, so you can tell a
+copy from the original.
 
 One thing does not survive this: a change to **settings alone**. Settings are not
 counted as unsaved work — every command you run stores itself as a recent command,

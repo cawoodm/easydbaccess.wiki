@@ -87,8 +87,10 @@ costs nothing.
 - **CSV** saves the numbers behind the picture: the word counts, or the totals
   per category. They exist nowhere else, because they are worked out at drawing
   time.
-- **↙** docks the chart back above its table or projection, the way back from the
-  pane strip's **↗**. If that window is minimized or closed, it comes back.
+- **Pop in** docks the chart back above its table or projection. Its icon is the
+  pane strip's **pop out** with the arrow reversed — an arrow leaving the box
+  means "out into its own window", the same arrow coming back into it means
+  "back where it was". If that window is minimized or closed, it comes back.
 
 ## Custom HTML
 
@@ -151,10 +153,19 @@ its message in the pane rather than leaving it blank.
 ## Map rules
 
 A map opens fitted to your points, not on a world view — three Swiss cities at
-zoom 0 is an empty map. Zooming out stops where the world fills the width, so you
-never see the same continent twice side by side, and panning stays inside the
-world instead of drifting off into grey. A wider pane raises that limit, because
-a wider pane has room for more world.
+zoom 0 is an empty map.
+
+Zooming out stops when **the whole world is in view**. A pane is rarely as tall as
+it is wide, and the world is square, so whichever side has room to spare gets
+background above and below, or to the left and right. Nothing is cropped and no
+continent appears twice. Panning stays inside the world rather than drifting off
+into the background, and re-shaping the pane changes where the limit falls —
+a taller pane holds a bigger world.
+
+**Your view stays yours.** Once you have zoomed or panned, filtering the grid
+redraws the markers and leaves the map where you put it. The exception is a filter
+whose points are all off screen — then the map moves to them, because an empty map
+would look like a filter that matched nothing.
 
 The tile URL and the credit line beside it are in **Settings → Visualizations**.
 Tiles come from the network; your points do not — when tiles cannot load the
