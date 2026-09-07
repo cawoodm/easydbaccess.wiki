@@ -24,14 +24,20 @@ that is not minimized, inside the part of the canvas you are looking at:
 
 | Command                | What you get                                            |
 | ---------------------- | ------------------------------------------------------- |
-| **Tile windows**       | A grid, as square as the number of windows allows.       |
-| **Arrange in columns** | One column each, side by side, every one full height.    |
-| **Arrange in rows**    | One row each, stacked, every one full width.             |
-| **Cascade windows**    | Staggered down and right, each title bar still visible.  |
+| **Tile windows**       | A grid, as square as the number of windows allows.      |
+| **Arrange in columns** | One column each, side by side, every one full height.   |
+| **Arrange in rows**    | One row each, stacked, every one full width.            |
+| **Cascade windows**    | Staggered down and right, each title bar still visible. |
 
 Columns are for reading the same rows across several tables: a grid puts the
 third table on a second row, where its rows line up with nothing. Rows are the
 same idea the other way round — good for wide tables.
+
+The three grid commands move each window as little as they can: every window
+takes the slot nearest to where it already is. Line four tables up roughly by
+hand, run **Tile windows**, and each one snaps to the corner you put it in
+instead of jumping somewhere else. **Cascade windows** is the exception — a
+cascade is a stack, so it follows which window is on top.
 
 A **minimized** window is left alone. You parked it deliberately, so it stays
 parked and takes no space in the layout. The result is remembered, so a reload
@@ -74,6 +80,23 @@ window. Pick **Kind** to put it back to the colour its type gives it.
 The colour is saved with the workspace, so it is there on the next visit and on
 any other machine the workspace reaches. Each window has its own — two views of
 the same table can be different colours.
+
+### Choosing which colours are offered
+
+The nine colours in the palette are a starting point, not the whole set.
+**Settings → Windows → Colours a window can be painted** is the list, and you can
+write your own: hex values or HTML colour names, separated by commas.
+
+```
+#FF00DD,red,blue,#1f2937
+```
+
+Anything in the list that is not a colour is ignored, so one typo costs only its
+own entry. Empty the field to go back to the nine. The title text is white, so a
+light colour is hard to read — the shipped nine are all dark enough.
+
+The list says what can be **chosen** from now on. A window already painted with a
+colour you have since removed keeps it.
 
 Both title-bar buttons can be switched off in **Settings → Buttons**, alongside
 the header and footer ones, if you would rather have the plain title bar back.

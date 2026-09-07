@@ -21,6 +21,22 @@ One rule cannot be checked here: **Unique**. It needs the other rows, and a reco
 that does not exist yet has nothing to be a duplicate of. Editing the cell
 afterwards, or pressing ✓, catches it.
 
+## Editing a whole record
+
+**Double-click a row** and the same form opens with that record in it. It is the
+quick way to correct a record without hunting across a wide table cell by cell.
+Save writes only the fields the form shows you.
+
+A **computed** column is shown here, greyed out — an existing record has a value
+there, and the form would otherwise show you a different record from the grid. A
+**read-only** table opens read-only: the whole record, no boxes to type in and no
+Save.
+
+If you would rather double-click select a word inside a cell, switch the **Edit
+record on double-click** plugin off in the Plugin Manager. The
+[`edit/…` commandlet](Commandlets) opens the same form from a link or the
+palette.
+
 ## Editing a cell
 
 Click any cell to edit it. Checkboxes for booleans, date pickers for dates,
@@ -90,11 +106,11 @@ top of the editor and save: the rule stays on the column, and stops running.
 The button in the column editor tells you which of the three states a column is
 in at a glance:
 
-| Colour   | Meaning                                    |
-| -------- | ------------------------------------------ |
-| **Gray** | no rule on this column                     |
-| **Blue** | a rule, and it runs                        |
-| **Red**  | a rule that is there but switched **off**  |
+| Colour   | Meaning                                   |
+| -------- | ----------------------------------------- |
+| **Gray** | no rule on this column                    |
+| **Blue** | a rule, and it runs                       |
+| **Red**  | a rule that is there but switched **off** |
 
 Tick the box again to switch it back on. Clearing the body instead deletes the
 rule outright — and clears the switch with it, so a rule you write later starts
@@ -176,8 +192,8 @@ back to.
 
 ### Returning nothing hands the cell back
 
-`return null` — or simply not returning — means *"nothing to say about this
-row"*. The cell then shows what is **stored** in it, and behaves like any other
+`return null` — or simply not returning — means _"nothing to say about this
+row"_. The cell then shows what is **stored** in it, and behaves like any other
 cell: you can type into it.
 
 That is what lets a script read its own column. A script that decorates only the
@@ -251,14 +267,45 @@ rows to write to yet.
 
 ### Built-in renderers
 
-| Renderer           | What it shows                                                                                                                                |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Renderer           | What it shows                                                                                                                                                                |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Link**           | Detects URLs, email addresses, and phone numbers and turns them into clickable links. A pencil icon lets you switch to editing the raw text. See below for which URLs count. |
-| **Color**          | A color swatch and picker for hex color values.                                                                                              |
-| **Image**          | A thumbnail with an upload button; images are stored directly in the cell.                                                                   |
-| **HTML (preview)** | Shows the plain text of an HTML value, trimmed to a short length, with a popup icon to view the full rendered HTML.                          |
-| **HTML (render)**  | Renders the HTML directly in the cell, and lets you edit it inline.                                                                          |
-| **Script**         | Runs a small script you write to build the cell's HTML from the whole row — for fully custom layouts.                                        |
+| **Color**          | A color swatch and picker for hex color values.                                                                                                                              |
+| **Image**          | A thumbnail with an upload button; images are stored directly in the cell.                                                                                                   |
+| **HTML (preview)** | Shows the plain text of an HTML value, trimmed to a short length, with a popup icon to view the full rendered HTML.                                                          |
+| **HTML (render)**  | Renders the HTML directly in the cell, and lets you edit it inline.                                                                                                          |
+| **Script**         | Runs a small script you write to build the cell's HTML from the whole row — for fully custom layouts.                                                                        |
+| **Tags**           | One pill per value of a list column. The pencil edits the raw list, and offers the values the column already holds — see below.                                              |
+
+#### Tags: reusing what the column already says
+
+Editing a list cell (the **Tags** renderer, or any `array` column) offers the
+values that column already holds. Click the pencil and the list appears at once,
+showing everything this cell does not already carry; type and it narrows, with
+whole-word matches first.
+
+Pick one with the mouse or with ↓ and Enter, and the next tag can be typed
+straight away. Enter with nothing highlighted saves the cell, so a brand-new tag
+never needs the mouse either. Escape closes the list; Escape again cancels the
+edit.
+
+This is what keeps a vocabulary from drifting: without it `Bug`, `bug` and `bugs`
+quietly become three different tags, and nothing ever tells you. The suggestions
+are the column's own values — there is no list to maintain — and they include
+values on rows the current filter is hiding, because those are still the tags to
+reuse.
+
+#### The preview window
+
+The popup icon on a **HTML (preview)** or **Markdown** cell opens the value in
+its own window. Above it sits a header naming the column, with an **Edit**
+button: it opens the same source textarea that clicking the cell's text opens, so
+a typo you notice while reading can be fixed where you noticed it. Save and the
+window shows the new value straight away.
+
+On a read-only table or column the button says **View source** and the textarea
+cannot be typed into. On a **scripted** column Edit opens the stored value the
+script reads — never the output on screen, which saving would overwrite.
 
 #### What the Link renderer treats as a link
 
@@ -280,8 +327,50 @@ Two things are deliberately **not** linked:
   `magnet:` and a few more).
 
 **A `file:///` link opens in the desktop app, not in a browser tab.** A browser
-refuses to open a local file from a web page, and does it silently — hover the
-link and the tooltip says so. The text is still there to copy.
+refuses to open a local file from a web page. Clicking one here puts the path on
+your clipboard and says so, so you can paste it into a new tab — otherwise the
+browser answers by opening a blank tab and explaining nothing.
+
+#### Choosing which protocols may be links
+
+**Settings → Links → "Protocols that may be links"** decides, everywhere: Link
+columns, Markdown, HTML and view templates.
+
+Write a list and those are the only links:
+
+```
+http,https,ftp,file
+```
+
+Start the list with `!` and it says what to **refuse** instead, allowing
+everything else. That is how it ships:
+
+```
+!javascript,vbscript,data
+```
+
+Commas, spaces and semicolons all separate, and `http`, `HTTP:` and `http://` all
+mean the same thing. Empty the field to go back to the default.
+
+The setting is stored **on this device**, not in the workspace — which protocols
+you are willing to click is your decision, and one that should not travel inside
+a workspace someone sends you. Values with no protocol at all, like `/reports/x`
+or `#section`, are never affected.
+
+Taking `javascript`, `vbscript` or `data` off the refused list lets a value
+somebody else wrote run code in your session when you click it. It is allowed,
+because it is your call, but that is what it costs.
+
+#### Links inside Markdown, HTML and view templates
+
+The same protocols work in a **Markdown** cell, a hand-written **HTML** cell and a
+view template — `[the report](file:///C:/reports/june.pdf)` is a link, and so is
+a bare `file:///C:/reports/june.pdf` written on its own. The Links setting above
+governs these too, and prose with a colon in it (`TODO:fix this`) is left alone.
+
+A bare URL is linked only where the author clearly meant one: written
+`scheme://…`, or with one of the few schemes that are real without it. Sentence
+punctuation stays out of the link, so `see https://x.dev.` keeps its full stop.
 
 ## Joining two tables by dragging a column
 

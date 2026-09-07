@@ -8,6 +8,21 @@ Click the gear icon in the header. This opens a tabbed dialog.
 
 There's no Save button. Each field saves as soon as you change it.
 
+## Finding a setting
+
+The box above the tabs searches **every tab at once**, so you don't have to know
+which one a setting is on. Type what you remember — `pink`, `clipboard`,
+`secrets`, `one page at a time` — and the matches appear under the name of the
+tab each one lives on.
+
+It searches each setting's name, its description and its longer (i) help, plus
+the tab's own name: `windows` brings up that whole tab. Every word you type has
+to match, so a second word narrows the list rather than widening it.
+
+The controls in the results are the real ones — change a setting there and it
+saves, exactly as it would on its tab. Clear the box with the ✕, or click any
+tab, to go back to browsing.
+
 ## General tab vs. plugin tabs
 
 - **General** — the workspace title, and the secrets store (see below).
@@ -45,6 +60,19 @@ Preferences for how every grid behaves:
   it, so the rows come first.
 
 They apply at once to the tables you already have open.
+
+### The Links tab
+
+**Protocols that may be links** — one field that decides which protocols are
+clickable anywhere in the app: Link columns, Markdown, HTML and view templates.
+
+A plain list is the whole allow-list (`http,https,ftp,file`). The same list behind
+a leading `!` says what to refuse and allows everything else, which is how it
+ships: `!javascript,vbscript,data` — the three that run code rather than going
+somewhere. Empty the field to go back to that.
+
+It is stored on this device, not in the workspace. See
+[Links in Editing cells](editing-cells.md#choosing-which-protocols-may-be-links).
 
 ### The Buttons tab
 
